@@ -1,15 +1,26 @@
-import React, { useState } from "react";
+import React, { useState,useEffect } from "react";
 import logo from "../assets/images/logo-white.png";
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   const toggleMenu = () => {
     setIsOpen(!isOpen);
   };
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50); // threshold
+    };
 
+    window.addEventListener("scroll", handleScroll);
+
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
   return (
-    <header className="fixed w-full z-50">
+    <header className={`fixed w-full z-50 transition-colors duration-300 ${
+        scrolled ? "bg-black shadow-lg" : "bg-transparent"
+      }`}>
       <div className="container mx-auto flex items-center justify-between p-4">
         {/* Logo */}
         <div className="text-2xl font-bold text-blue-600">

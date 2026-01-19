@@ -6,7 +6,7 @@ const MainLayout = () => {
   return (
     <>
       <Header />
-      <main className="min-h-screen">
+      <main className="relative">
         <Outlet />
       </main>
       {/* <Footer /> */}
